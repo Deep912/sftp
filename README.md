@@ -13,7 +13,7 @@ folders and NTFS permissions you already set up (e.g. `ATPL` → `D:\SFTP\ATPL_B
    browser gets a session cookie (not the password — the password is never stored).
 4. Every browse/upload/download/delete the user does in the browser is translated into
    an SFTP command over that same authenticated connection.
-5. Logging out (or the 30-minute session timeout) closes the SFTP connection.
+5. Logging out (or being inactive for 30 minutes) closes the SFTP connection.
 
 No separate accounts, no separate permission system — it's a thin translator between
 HTTP and the SFTP server you already trust.
@@ -108,7 +108,18 @@ It will now start automatically on every server reboot.
 - Passwords are never stored — only used once to open the SFTP connection, then discarded
 - Session cookies are `httpOnly`, `sameSite=strict`, and marked `secure` (HTTPS-only)
 - Login attempts are rate-limited (8 attempts per 15 minutes per IP)
+- Everyone's logins, failed logins, uploads, downloads and deletes are recorded in
+  `logs/audit-YYYY-MM-DD.log` (change the folder with `AUDIT_LOG_DIR`). Old files are not
+  removed automatically. With Docker, mount a volume on `/app/logs` to keep them.
+- Idle SFTP connections are closed after 30 minutes
+- Set `SFTP_HOST_FINGERPRINT` in `.env` if the SFTP server is on another machine, so passwords
+  are only ever sent to the right server. To get the value, run this on the SFTP server for each
+  `ssh_host_*_key.pub` file and list the results separated by commas:
+  `ssh-keygen -lf C:\ProgramData\ssh\ssh_host_ed25519_key.pub`
 - Upload size is capped (`MAX_UPLOAD_MB` in `.env`, default 200MB)
+- Uploads are streamed straight to the SFTP server, so large files don't fill up this app's
+  memory. While one is in progress it shows as `name.xxxxxxxx.part`, and it only gets its
+  real name once complete. If the connection drops, a leftover `.part` file can be deleted.
 - Security headers set via Helmet (CSP, no sniffing, etc.)
 - Path traversal (`../..`) is blocked defensively, on top of the chroot your SFTP server
   already enforces
@@ -123,7 +134,7 @@ It will now start automatically on every server reboot.
 - **Persistent session store**: sessions currently live in server memory, which means
   restarting the app logs everyone out. Fine for small teams; if that becomes annoying,
   swap in `connect-sqlite3` or similar as the session store.
-- Consider lowering the 30-minute session timeout (`cookie.maxAge` in `server.js`) if this
+- Consider lowering the 30-minute inactivity timeout (`SESSION_IDLE_MS` in `server.js`) if this
   will be used on shared/public computers.
 
 ## File structure
