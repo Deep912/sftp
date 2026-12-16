@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Portal</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark small">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>File Portal</span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-chip">
+        <span id="userAvatar" class="avatar">?</span>
+        <span id="whoami"></span>
+      </div>
+      <button id="logoutBtn" class="btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Path"></nav>
+      <label class="btn-primary upload-label" id="uploadLabel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 16V4M12 4l-4 4M12 4l4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Upload
+        <input type="file" id="fileInput" hidden multiple>
+      </label>
+    </div>
+
+    <div id="dropzone" class="dropzone">
+      <div class="dz-inner">
+        <table class="file-table">
+          <thead>
+            <tr>
+              <th data-sort="name" class="col-name"><button type="button" class="sort-btn">Name<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th data-sort="size" class="col-size"><button type="button" class="sort-btn">Size<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th data-sort="modified" class="col-modified"><button type="button" class="sort-btn">Modified<span class="sort-arrow" aria-hidden="true"></span></button></th>
+              <th class="col-actions"></th>
+            </tr>
+          </thead>
+          <tbody id="fileList"></tbody>
+        </table>
+
+        <div id="emptyState" class="empty-state" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <p>This folder is empty</p>
+          <span>Drag files anywhere on this page, or use the Upload button</span>
+        </div>
+
+        <div id="dragOverlay" class="drag-overlay">
+          <div class="drag-overlay-inner">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 16V4M12 4l-4 4M12 4l4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Drop files to upload</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="listSummary" class="list-summary"></div>
+
+    <div id="loadingState" class="loading-state" style="display:none;">
+      <div class="spinner-ring"></div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Confirm dialog (used for deletes instead of the browser's native confirm()) -->
+  <div id="confirmOverlay" class="confirm-overlay" style="display:none;">
+    <div class="confirm-box">
+      <h3 id="confirmTitle">Delete this item?</h3>
+      <p id="confirmBody"></p>
+      <div class="confirm-actions">
+        <button id="confirmCancel" class="btn-ghost">Cancel</button>
+        <button id="confirmOk" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

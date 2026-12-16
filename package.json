@@ -1,0 +1,18 @@
+{
+  "name": "sftp-web",
+  "version": "1.0.0",
+  "description": "Minimal secure web front-end for an existing SFTP server. Authenticates using each user's real SFTP credentials.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "express-rate-limit": "^7.4.0",
+    "ssh2-sftp-client": "^10.0.3",
+    "multer": "^2.0.1",
+    "helmet": "^7.1.0",
+    "dotenv": "^16.4.5"
+  }
+}
