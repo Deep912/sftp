@@ -7,6 +7,12 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="login-body">
+  <svg class="login-waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150C240 70 420 70 700 150S1200 240 1440 130V320H0Z" fill="#4338ca" opacity="0.05"/>
+    <path d="M0 210C260 130 520 170 760 220S1220 270 1440 190V320H0Z" fill="#4338ca" opacity="0.06"/>
+    <path d="M0 265C300 205 560 240 820 275S1260 300 1440 250V320H0Z" fill="#4338ca" opacity="0.08"/>
+  </svg>
+
   <div class="login-shell">
     <div class="login-panel">
       <div class="brand">
@@ -24,12 +30,18 @@
       <form id="loginForm" novalidate>
         <div class="field">
           <label for="username">Username</label>
-          <input type="text" id="username" name="username" autocomplete="username" required autofocus placeholder="e.g. john.doe">
+          <div class="input-wrap">
+            <svg class="field-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input type="text" id="username" name="username" autocomplete="username" required autofocus placeholder="e.g. john.doe">
+          </div>
         </div>
 
         <div class="field">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+          <div class="input-wrap">
+            <svg class="field-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+          </div>
         </div>
 
         <button type="submit" id="loginBtn">
@@ -44,7 +56,81 @@
     </div>
 
     <div class="login-aside" aria-hidden="true">
-      <div class="aside-glow"></div>
+      <!-- Each graphic is its own layer. login.js moves them with the mouse; a bigger
+           data-depth moves further, so it looks closer. -->
+      <div class="login-art" id="loginArt">
+        <div class="art-layer" data-depth="-3">
+          <svg class="" viewBox="0 0 400 420" fill="none">
+            <g stroke="#fff">
+            <circle cx="200" cy="225" r="105" opacity="0.16"/>
+            <circle cx="200" cy="225" r="150" opacity="0.1"/>
+            <circle cx="200" cy="225" r="192" opacity="0.06"/>
+            </g>
+            <g fill="#fff">
+            <path d="M200 84l3.5 9.5L213 97l-9.5 3.5L200 110l-3.5-9.5L187 97l9.5-3.5Z" opacity="0.9"/>
+            <circle cx="240" cy="62" r="3" opacity="0.5"/>
+            <circle cx="150" cy="378" r="3.5" opacity="0.4"/>
+            <circle cx="368" cy="222" r="3" opacity="0.5"/>
+            <circle cx="30" cy="206" r="3" opacity="0.45"/>
+            </g>
+          </svg>
+        </div>
+        <div class="art-layer" data-depth="4">
+          <svg class="art-shadow" viewBox="0 0 400 420" fill="none">
+            <defs><linearGradient id="folderBack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b93ff"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="folderFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eef1ff"/><stop offset="1" stop-color="#b9c3ff"/></linearGradient><linearGradient id="badge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5b54f0"/><stop offset="1" stop-color="#3a2fc4"/></linearGradient></defs>
+            <path d="M104 200a18 18 0 0 1 18-18h44a18 18 0 0 1 12 5l10 9a18 18 0 0 0 12 4h78a18 18 0 0 1 18 18v92H104Z" fill="url(#folderBack)"/>
+            <g transform="rotate(-7 170 220)">
+            <rect x="128" y="168" width="84" height="110" rx="12" fill="#e4e8ff"/>
+            <path d="M143 190h38M143 204h54" stroke="#a5b4fc" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(6 235 220)">
+            <rect x="188" y="158" width="88" height="120" rx="12" fill="#fff"/>
+            <path d="M205 181h32M205 196h54M205 211h44" stroke="#c7d2fe" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <path d="M104 232h192a20 20 0 0 1 20 23l-12 72a20 20 0 0 1-20 17H116a20 20 0 0 1-20-17l-12-72a20 20 0 0 1 20-23Z" fill="url(#folderFront)"/>
+            <path d="M104 233h192a19 19 0 0 1 17 10" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+            <circle cx="200" cy="289" r="26" fill="url(#badge)"/>
+            <path d="M200 300v-21m0 0-9 9m9-9 9 9" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="art-layer" data-depth="9">
+          <svg class="art-shadow float" viewBox="0 0 400 420" fill="none">
+            <defs><linearGradient id="tilePhoto" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6fd3ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs>
+            <rect x="44" y="66" width="76" height="76" rx="19" fill="url(#tilePhoto)"/>
+            <circle cx="98" cy="89" r="8" fill="#ffe27a"/>
+            <path d="M44 121l22-25a5 5 0 0 1 7.5 0l14 16 7-7a5 5 0 0 1 7 0l18.5 18a19 19 0 0 1-19 19H63a19 19 0 0 1-19-19Z" fill="#fff" opacity="0.92"/>
+            <rect x="45" y="67" width="74" height="74" rx="18" stroke="#fff" stroke-width="1.5" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="art-layer" data-depth="12">
+          <svg class="art-shadow float float-2" viewBox="0 0 400 420" fill="none">
+            <defs><linearGradient id="tileSheet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fe39a"/><stop offset="1" stop-color="#18b368"/></linearGradient></defs>
+            <rect x="284" y="46" width="76" height="76" rx="19" fill="url(#tileSheet)"/>
+            <rect x="300" y="62" width="44" height="11" rx="4" fill="#fff"/>
+            <g fill="#fff" opacity="0.72">
+            <rect x="300" y="78" width="20" height="12" rx="4"/><rect x="324" y="78" width="20" height="12" rx="4"/>
+            <rect x="300" y="95" width="20" height="12" rx="4"/><rect x="324" y="95" width="20" height="12" rx="4"/>
+            </g>
+            <rect x="285" y="47" width="74" height="74" rx="18" stroke="#fff" stroke-width="1.5" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="art-layer" data-depth="15">
+          <svg class="art-shadow float float-3" viewBox="0 0 400 420" fill="none">
+            <defs><linearGradient id="tileLock" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc35c"/><stop offset="1" stop-color="#ff8a3c"/></linearGradient></defs>
+            <rect x="294" y="300" width="64" height="64" rx="16" fill="url(#tileLock)"/>
+            <rect x="312" y="329" width="28" height="20" rx="6" fill="#fff"/>
+            <path d="M318 329v-5a8 8 0 0 1 16 0v5" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <rect x="295" y="301" width="62" height="62" rx="15" stroke="#fff" stroke-width="1.5" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="art-layer" data-depth="10">
+          <svg class="art-shadow float float-4" viewBox="0 0 400 420" fill="none">
+            <defs><linearGradient id="tileCloud" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5ff"/></linearGradient></defs>
+            <rect x="36" y="290" width="60" height="60" rx="15" fill="url(#tileCloud)"/>
+            <path d="M56 332a8.5 8.5 0 0 1-.8-17 11.5 11.5 0 0 1 22-1.5 9.3 9.3 0 0 1-.7 18.5Z" fill="#4f7dff"/>
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
 

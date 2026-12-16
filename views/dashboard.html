@@ -6,7 +6,7 @@
 <title>File Portal</title>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="dashboard-body">
   <header class="topbar">
     <div class="topbar-brand">
       <div class="brand-mark small">
@@ -32,36 +32,50 @@
 
   <main class="container">
     <div class="toolbar">
-      <nav id="breadcrumb" class="breadcrumb" aria-label="Path"></nav>
-      <label class="btn-primary upload-label" id="uploadLabel">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 16V4M12 4l-4 4M12 4l4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Upload
-        <input type="file" id="fileInput" hidden multiple>
-      </label>
+      <div class="toolbar-title">
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Path"></nav>
+        <h1 id="folderTitle">Home</h1>
+      </div>
+      <div class="toolbar-actions">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search this folder" aria-label="Search this folder" autocomplete="off">
+        </div>
+        <label class="btn-primary upload-label" id="uploadLabel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 16V4M12 4l-4 4M12 4l4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Upload
+          <input type="file" id="fileInput" hidden multiple>
+        </label>
+      </div>
+    </div>
+
+    <div class="list-bar">
+      <div id="listSummary" class="list-summary"></div>
+      <div class="segmented" id="sortControl" role="group" aria-label="Sort by">
+        <button type="button" data-sort="name">Name</button>
+        <button type="button" data-sort="size">Size</button>
+        <button type="button" data-sort="modified">Modified</button>
+      </div>
     </div>
 
     <div id="dropzone" class="dropzone">
-      <div class="dz-inner">
-        <table class="file-table">
-          <thead>
-            <tr>
-              <th data-sort="name" class="col-name"><button type="button" class="sort-btn">Name<span class="sort-arrow" aria-hidden="true"></span></button></th>
-              <th data-sort="size" class="col-size"><button type="button" class="sort-btn">Size<span class="sort-arrow" aria-hidden="true"></span></button></th>
-              <th data-sort="modified" class="col-modified"><button type="button" class="sort-btn">Modified<span class="sort-arrow" aria-hidden="true"></span></button></th>
-              <th class="col-actions"></th>
-            </tr>
-          </thead>
-          <tbody id="fileList"></tbody>
-        </table>
+      <div class="list-card">
+        <ul id="fileList" class="file-list"></ul>
 
         <div id="emptyState" class="empty-state" style="display:none;">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
           </svg>
-          <p>This folder is empty</p>
-          <span>Drag files anywhere on this page, or use the Upload button</span>
+          <p id="emptyTitle">This folder is empty</p>
+          <span id="emptyHint">Drag files anywhere on this page, or use the Upload button</span>
+        </div>
+
+        <div id="loadingState" class="loading-state" style="display:none;">
+          <div class="spinner-ring"></div>
         </div>
 
         <div id="dragOverlay" class="drag-overlay">
@@ -75,18 +89,13 @@
       </div>
     </div>
 
-    <div id="listSummary" class="list-summary"></div>
-
-    <div id="loadingState" class="loading-state" style="display:none;">
-      <div class="spinner-ring"></div>
-    </div>
   </main>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- Confirm dialog (used for deletes instead of the browser's native confirm()) -->
+  <!-- Confirm dialog (used for deletes and overwrites instead of the browser's native confirm()) -->
   <div id="confirmOverlay" class="confirm-overlay" style="display:none;">
-    <div class="confirm-box">
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
       <h3 id="confirmTitle">Delete this item?</h3>
       <p id="confirmBody"></p>
       <div class="confirm-actions">
